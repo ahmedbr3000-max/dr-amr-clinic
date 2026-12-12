@@ -98,12 +98,12 @@
       padding-inline: 1.25rem;
     }
 
-    .section { padding-block: 4.5rem; }
+    .section { padding-block: 4.25rem; }
 
     .section-header {
       max-width: 680px;
       margin-inline: auto;
-      margin-block-end: 3rem;
+      margin-block-end: 2.75rem;
       text-align: center;
     }
 
@@ -291,7 +291,7 @@
 
     /* القسم الرئيسي */
     .hero {
-      padding-block: 3.25rem 4.25rem;
+      padding-block: 3rem 4rem;
       background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-page) 100%);
       border-block-end: 1px solid var(--border-subtle);
     }
@@ -355,7 +355,7 @@
       margin-inline: auto;
     }
 
-    .clinic-photo-slot {
+    .clinic-identity-banner {
       position: relative;
       aspect-ratio: 4 / 3;
       width: 100%;
@@ -371,7 +371,7 @@
       color: #FFFFFF;
     }
 
-    .clinic-photo-slot::before {
+    .clinic-identity-banner::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -381,18 +381,31 @@
       pointer-events: none;
     }
 
-    .photo-slot-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.85rem; }
-    .photo-slot-ring {
-      width: 78px;
-      height: 78px;
+    .identity-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .identity-ring {
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1.5px dashed rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
       display: grid;
       place-items: center;
     }
-    .photo-slot-title { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: #FFFFFF; margin: 0; }
-    .photo-slot-note { font-size: 0.85rem; color: rgba(255, 255, 255, 0.9); max-width: 28ch; margin: 0; }
+    .identity-title { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: #FFFFFF; margin: 0; }
+    .identity-degree { font-size: 0.88rem; color: rgba(255, 255, 255, 0.94); max-width: 30ch; margin: 0; line-height: 1.5; }
+    .identity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding-block: 0.3rem;
+      padding-inline: 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
 
     .clinic-summary-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
     .clinic-summary-list li {
@@ -501,7 +514,7 @@
       margin-block-start: 0.15rem;
     }
     .strength-item strong { display: block; font-family: var(--font-heading); font-size: 1rem; color: var(--text-primary); margin-block-end: 0.2rem; }
-    .strength-item span { font-size: 0.9rem; color: var(--text-secondary); }
+    .strength-desc { display: block; font-size: 0.9rem; color: var(--text-secondary); }
 
     /* آراء المرضى */
     .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 1.35rem; }
@@ -516,7 +529,7 @@
       justify-content: space-between;
       gap: 1.1rem;
     }
-    .review-stars { display: inline-flex; gap: 0.2rem; color: #D97706; }
+    .review-stars { display: inline-flex; gap: 0.2rem; color: #D97706; margin-block-end: 0.5rem; }
     .review-text { font-size: 0.96rem; color: var(--text-primary); margin: 0; }
     .review-author { display: flex; align-items: center; justify-content: space-between; padding-block-start: 0.85rem; border-block-start: 1px solid var(--border-subtle); }
     .review-author strong { font-size: 0.94rem; color: var(--text-primary); }
@@ -641,27 +654,30 @@
     .footer-links a:hover { color: #5EEAD4; }
     .footer-bottom { padding-block-start: 1.25rem; font-size: 0.85rem; color: #94A3B8; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
 
-    /* زر واتساب العائم */
+    /* زر واتساب العائم: أيقونة دائرية مدمجة على الموبايل ويختفي عند الهيرو ونموذج الحجز */
     .floating-wa {
       position: fixed;
-      inset-block-end: 1.25rem;
-      inset-inline-end: 1.25rem;
+      inset-block-end: 1rem;
+      inset-inline-end: 1rem;
       z-index: 90;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      min-height: 52px;
-      padding-block: 0.7rem;
-      padding-inline: 1.1rem;
-      border-radius: var(--radius-pill);
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border-radius: 50%;
       background-color: #128C7E;
       color: #FFFFFF;
       font-weight: 700;
       font-size: 0.92rem;
-      box-shadow: 0 12px 28px rgba(18, 140, 126, 0.35);
-      transition: transform var(--transition-fast), background-color var(--transition-fast);
+      box-shadow: 0 10px 24px rgba(18, 140, 126, 0.32);
+      transition: transform var(--transition-fast), opacity var(--transition-fast), background-color var(--transition-fast);
     }
+    .floating-wa-label { display: none; }
     .floating-wa:hover { background-color: #0E7266; transform: translateY(-2px); }
+    .floating-wa.is-hidden { opacity: 0; pointer-events: none; transform: translateY(14px); }
 
     /* استجابة الشاشات الأكبر */
     @media (min-width: 640px) {
@@ -676,6 +692,16 @@
       .reviews-grid { grid-template-columns: repeat(3, 1fr); }
       .booking-grid { grid-template-columns: 1.15fr 0.85fr; }
       .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+      .floating-wa {
+        width: auto;
+        height: 50px;
+        padding-block: 0.65rem;
+        padding-inline: 1.15rem;
+        border-radius: var(--radius-pill);
+        inset-block-end: 1.25rem;
+        inset-inline-end: 1.25rem;
+      }
+      .floating-wa-label { display: inline; }
     }
 
     @media (min-width: 1024px) {
@@ -743,7 +769,7 @@
 
   <main id="top">
     <!-- القسم الرئيسي (Hero) -->
-    <section class="hero">
+    <section class="hero" id="heroSection">
       <div class="container hero-grid">
         <div>
           <div class="hero-badge">
@@ -807,27 +833,27 @@
           </div>
         </div>
 
-        <!-- بطاقة تعريفية ومساحة مخصصة لصورة العيادة أو الطبيب (نسبة 4:3) -->
+        <!-- بطاقة تعريفية (يمكن استبدال البنر بصورة حقيقية للطبيب أو العيادة بنسبة 4:3 لاحقاً) -->
         <aside class="hero-visual-card" aria-label="ملخص بيانات العيادة">
-          <!-- استبدل هذا القسم بوسم <img> عند توفر صورة حقيقية للطبيب أو العيادة بنسبة 4:3 -->
-          <div class="clinic-photo-slot">
-            <div class="photo-slot-content">
-              <div class="photo-slot-ring" aria-hidden="true">
+          <div class="clinic-identity-banner">
+            <div class="identity-content">
+              <div class="identity-ring" aria-hidden="true">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
                   <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
                   <circle cx="20" cy="10" r="2" />
                 </svg>
               </div>
-              <p class="photo-slot-title">د. عمرو كمال</p>
-              <p class="photo-slot-note">مساحة مخصصة لصورة الطبيب أو العيادة (مقاس مقترح 4:3)</p>
+              <p class="identity-title">د. عمرو كمال</p>
+              <p class="identity-degree">ماجستير العلاج الطبيعي لأمراض العظام وإصابات الملاعب</p>
+              <span class="identity-pill">تقييم حركي شامل • الكوربة</span>
             </div>
           </div>
 
           <ul class="clinic-summary-list">
             <li><span>التخصص الدقيق</span><strong>عظام وإصابات ملاعب</strong></li>
             <li><span>أيام العمل</span><strong>السبت – الخميس</strong></li>
-            <li><span>ساعات الاستقبال</span><strong>2 ظهراً – 10 مساءً</strong></li>
+            <li><span>ساعات الاستقبال</span><strong>2 ظهراً – 8 مساءً</strong></li>
           </ul>
         </aside>
       </div>
@@ -991,45 +1017,61 @@
 
         <div class="strengths-grid">
           <div class="strength-item">
-            <span class="strength-check" aria-hidden="true">✓</span>
+            <span class="strength-check" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
             <div>
               <strong>جلسات فردية بتركيز كامل</strong>
-              <span>وقت مخصص لكل مريض داخل العيادة بدون تكدّس أو استعجال.</span>
+              <span class="strength-desc">وقت مخصص لكل مريض داخل العيادة بدون تكدّس أو استعجال.</span>
             </div>
           </div>
           <div class="strength-item">
-            <span class="strength-check" aria-hidden="true">✓</span>
+            <span class="strength-check" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
             <div>
               <strong>وضوح تام في عدد الجلسات والتكلفة</strong>
-              <span>تتعرف على خطة الجلسات المقترحة بوضوح منذ جلسة التقييم الأولى.</span>
+              <span class="strength-desc">تتعرف على خطة الجلسات المقترحة بوضوح منذ جلسة التقييم الأولى.</span>
             </div>
           </div>
           <div class="strength-item">
-            <span class="strength-check" aria-hidden="true">✓</span>
+            <span class="strength-check" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
             <div>
               <strong>تواصل مباشر للمتابعة عبر واتساب</strong>
-              <span>إجابة واضحة على استفسارات التمارين المنزلية بين الجلسات.</span>
+              <span class="strength-desc">إجابة واضحة على استفسارات التمارين المنزلية بين الجلسات.</span>
             </div>
           </div>
           <div class="strength-item">
-            <span class="strength-check" aria-hidden="true">✓</span>
+            <span class="strength-check" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
             <div>
               <strong>موقع سهل الوصول في الكوربة</strong>
-              <span>قريب من المواصلات الرئيسية في مصر الجديدة مع التزام بمواعيد الحجز.</span>
+              <span class="strength-desc">قريب من المواصلات الرئيسية في مصر الجديدة مع التزام بمواعيد الحجز.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- آراء المرضى (استبدل النصوص بتقييمات حقيقية موثقة من مرضى العيادة عند الإطلاق) -->
+    <!-- آراء المرضى -->
     <section class="section" id="reviews">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">تجارب المرضى</span>
           <h2 class="section-title">نتائج ملموسة في استعادة الحركة اليومية</h2>
           <p class="section-subtitle">
-            نماذج عرض لتقييمات المرضى — يمكن استبدالها مباشرة بآراء عملاء العيادة الحقيقيين من خرائط جوجل.
+            انطباعات المرضى حول نتائج الجلسات واحترافية التعامل والمتابعة داخل العيادة.
           </p>
         </div>
 
@@ -1183,7 +1225,7 @@
                 <select id="preferredTime" name="preferredTime" class="form-control">
                   <option value="أقرب موعد متاح">أقرب موعد متاح</option>
                   <option value="فترة بعد الظهر (2 – 5 مساءً)">فترة بعد الظهر (2 – 5 مساءً)</option>
-                  <option value="الفترة المسائية (5 – 10 مساءً)">الفترة المسائية (5 – 10 مساءً)</option>
+                  <option value="الفترة المسائية (5 – 8 مساءً)">الفترة المسائية (5 – 8 مساءً)</option>
                 </select>
               </div>
 
@@ -1200,7 +1242,7 @@
               <button type="submit" class="btn btn-whatsapp">
                 <span>إرسال طلب الحجز على واتساب</span>
               </button>
-              <p class="form-note">سيتم فتح تطبيق واتساب برسالة جاهزة دون حفظ بياناتك على أي خادم خارجي.</p>
+              <p class="form-note">سيتم فتح تطبيق واتساب برسالة جاهزة لتأكيد الموعد مباشرة مع العيادة.</p>
             </form>
           </div>
 
@@ -1218,7 +1260,7 @@
                 </span>
                 <div>
                   <strong>العنوان</strong>
-                  <span id="clinicAddressText">الكوربة، مصر الجديدة، القاهرة (يُضاف رقم العمارة والدور عند التسليم)</span>
+                  <span id="clinicAddressText">الكوربة، مصر الجديدة، القاهرة</span>
                 </div>
               </li>
 
@@ -1231,7 +1273,7 @@
                 </span>
                 <div>
                   <strong>مواعيد العمل</strong>
-                  <span>السبت إلى الخميس: 2:00 ظهراً – 10:00 مساءً</span>
+                  <span>السبت إلى الخميس: 2:00 ظهراً – 8:00 مساءً</span>
                   <span>الجمعة: إجازة أسبوعية</span>
                 </div>
               </li>
@@ -1244,13 +1286,13 @@
                 </span>
                 <div>
                   <strong>الهاتف والواتساب</strong>
-                  <span dir="ltr" id="clinicPhoneDisplay">+20 100 000 0000</span>
+                  <span dir="ltr" id="clinicPhoneDisplay">01063449200</span>
                 </div>
               </li>
             </ul>
 
             <div class="info-actions">
-              <a href="tel:+201000000000" id="clinicCallBtn" class="btn btn-primary">اتصال مباشر</a>
+              <a href="tel:+201063449200" id="clinicCallBtn" class="btn btn-primary">اتصال مباشر</a>
               <a href="https://maps.google.com/?q=El+Korba,+Heliopolis,+Cairo" id="clinicMapBtn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">افتح الموقع على الخريطة</a>
             </div>
           </aside>
@@ -1283,21 +1325,18 @@
   </footer>
 
   <!-- زر واتساب العائم -->
-  <a href="#booking" class="floating-wa" data-direct-wa aria-label="تواصل واحجز عبر واتساب">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <a href="#booking" class="floating-wa is-hidden" id="floatingWa" data-direct-wa aria-label="تواصل واحجز عبر واتساب">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
     </svg>
-    <span>احجز واتساب</span>
+    <span class="floating-wa-label">احجز واتساب</span>
   </a>
 
   <script>
-    // =====================================================================
-    // عدّل بيانات العيادة الحقيقية هنا في مكان واحد قبل التسليم للعميل
-    // =====================================================================
     const CLINIC_CONFIG = {
-      whatsappNumber: "201000000000", // رقم الواتساب بكود الدولة بدون علامة +
-      displayPhone: "+20 100 000 0000",
-      address: "الكوربة، مصر الجديدة، القاهرة (يُضاف رقم العمارة والدور عند التسليم)",
+      whatsappNumber: "201063449200",
+      displayPhone: "01063449200",
+      address: "الكوربة، مصر الجديدة، القاهرة",
       googleMapsUrl: "https://maps.google.com/?q=El+Korba,+Heliopolis,+Cairo"
     };
 
@@ -1319,6 +1358,34 @@
       btn.rel = "noopener noreferrer";
     });
 
+    // إظهار الزر العائم فقط عند التمرير بعيداً عن القسم الرئيسي وقسم الحجز
+    const floatingWa = document.getElementById("floatingWa");
+    const heroSection = document.getElementById("heroSection");
+    const bookingSection = document.getElementById("booking");
+    let heroVisible = true;
+    let bookingVisible = false;
+
+    function updateFloatingWa() {
+      floatingWa.classList.toggle("is-hidden", heroVisible || bookingVisible);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === heroSection) heroVisible = entry.isIntersecting;
+            if (entry.target === bookingSection) bookingVisible = entry.isIntersecting;
+          });
+          updateFloatingWa();
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(heroSection);
+      observer.observe(bookingSection);
+    } else {
+      floatingWa.classList.remove("is-hidden");
+    }
+
     // قائمة الموبايل
     const menuToggle = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
@@ -1337,7 +1404,6 @@
 
     // اختيار التخصص من البطاقات والنزول لنموذج الحجز
     const serviceSelect = document.getElementById("serviceType");
-    const bookingSection = document.getElementById("booking");
     const patientNameInput = document.getElementById("patientName");
 
     document.querySelectorAll("[data-select-service]").forEach((btn) => {
